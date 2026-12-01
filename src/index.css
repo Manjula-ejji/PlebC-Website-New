@@ -1,0 +1,423 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'din-next-w01-light';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('https://static.parastorage.com/fonts/v2/eca8b0cd-45d8-43cf-aee7-ca462bc5497c/v1/din-next-w01-light.woff2') format('woff2');
+}
+
+:root {
+  --font-heading: 'Montserrat', sans-serif;
+  --font-body: 'Open Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+  }
+}
+
+/* Global Corporate Typography System */
+@layer components {
+  .type-section-label {
+    font-family: var(--font-heading);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .type-section-heading {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.32;
+    letter-spacing: 0.02em;
+  }
+
+  .type-subheading {
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: 0.03em;
+  }
+
+  .type-body {
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.7;
+    letter-spacing: 0.02em;
+  }
+
+  .type-supporting {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.6;
+    letter-spacing: 0.02em;
+  }
+
+  @media (min-width: 640px) {
+    .type-section-label {
+      font-size: 14px;
+    }
+
+    .type-section-heading {
+      font-size: 28px;
+    }
+
+    .type-subheading {
+      font-size: 20px;
+    }
+
+    .type-body {
+      font-size: 16px;
+    }
+
+    .type-supporting {
+      font-size: 14px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .type-section-heading {
+      font-size: 32px;
+    }
+
+    .type-subheading {
+      font-size: 22px;
+    }
+  }
+}
+
+/* Typography family utilities */
+.font-palatino {
+  font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+}
+
+.font-montserrat {
+  font-family: var(--font-heading);
+}
+
+.font-din {
+  font-family: 'din-next-w01-light', 'Barlow', sans-serif;
+}
+
+/* Global content container aligned with Header logo left edge and nav right edge */
+.site-container {
+  width: 100%;
+  max-width: 1480px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .site-container {
+    padding-left: 2.5rem;
+    padding-right: 4rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-container {
+    padding-left: 48px;
+    padding-right: 96px;
+  }
+}
+
+.letter-spacing-wide {
+  letter-spacing: 0.16em;
+}
+
+.letter-spacing-med {
+  letter-spacing: 0.08em;
+}
+
+.letter-spacing-sm {
+  letter-spacing: 0.04em;
+}
+
+/* Custom scrollbar and smooth transitions */
+::selection {
+  background-color: #3b82f6;
+  color: #ffffff;
+}
+
+/* Partnership & Association two-row infinite marquee */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-track-left {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-left 28s linear infinite;
+}
+
+.marquee-track-right {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-right 28s linear infinite;
+}
+
+.marquee-row:hover .marquee-track-left,
+.marquee-row:hover .marquee-track-right {
+  animation-play-state: paused;
+}
+
+/* =========================================================
+   Coordinated PlebC Navbar Logo Reveal & Ambient / Hover Waves
+   ========================================================= */
+
+@keyframes plebc-stroke-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes plebc-wave-in {
+  0% {
+    opacity: 0;
+    transform: translate(-2.5px, 2.5px);
+  }
+
+  65% {
+    opacity: 1;
+    transform: translate(0.4px, -0.4px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes plebc-wave-ambient {
+
+  0%,
+  68%,
+  100% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+
+  78% {
+    opacity: 0.32;
+    transform: translate(-0.8px, 0.8px);
+  }
+
+  88% {
+    opacity: 1;
+    transform: translate(0.5px, -0.5px);
+  }
+}
+
+@keyframes plebc-wave-hover {
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+
+  42% {
+    opacity: 0.24;
+    transform: translate(-1.2px, 1.2px);
+  }
+
+  74% {
+    opacity: 1;
+    transform: translate(0.6px, -0.6px);
+  }
+}
+
+@keyframes plebc-divider-up {
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes plebc-wordmark-wipe {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes plebc-wordmark-slide {
+  0% {
+    opacity: 0;
+    transform: translateX(-5px);
+  }
+
+  35% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Step 1: Ultrasound probe line-drawing mask strokes */
+.plebc-probe-draw {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: plebc-stroke-draw 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0s forwards;
+}
+
+.plebc-probe-dash {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: plebc-stroke-draw 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.48s forwards;
+}
+
+/* Step 2: Three ultrasound signal arcs radiating sequentially */
+.plebc-wave-enter-1,
+.plebc-wave-enter-2,
+.plebc-wave-enter-3 {
+  opacity: 0;
+  will-change: opacity, transform;
+  animation: plebc-wave-in 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.plebc-wave-enter-1 {
+  animation-delay: 0.70s;
+}
+
+.plebc-wave-enter-2 {
+  animation-delay: 0.88s;
+}
+
+.plebc-wave-enter-3 {
+  animation-delay: 1.06s;
+}
+
+/* Step 5: Subtle occasional ambient ultrasound wave pulse after entrance */
+.plebc-wave-ambient-1,
+.plebc-wave-ambient-2,
+.plebc-wave-ambient-3 {
+  will-change: opacity, transform;
+  animation: plebc-wave-ambient 4.6s ease-in-out infinite;
+}
+
+.plebc-wave-ambient-1 {
+  animation-delay: 2.4s;
+}
+
+.plebc-wave-ambient-2 {
+  animation-delay: 2.56s;
+}
+
+.plebc-wave-ambient-3 {
+  animation-delay: 2.72s;
+}
+
+/* Hover interaction: enhanced wave pulse + subtle probe illumination (no rotation/bounce/distortion) */
+.plebc-probe-signal-group {
+  transition: filter 0.3s ease;
+}
+
+.group:hover .plebc-probe-signal-group,
+.group:focus-visible .plebc-probe-signal-group {
+  filter: drop-shadow(0 0 2.5px rgba(84, 50, 158, 0.35));
+}
+
+.group:hover .plebc-wave-ambient-1,
+.group:focus-visible .plebc-wave-ambient-1 {
+  animation: plebc-wave-hover 1.25s ease-in-out infinite 0s;
+}
+
+.group:hover .plebc-wave-ambient-2,
+.group:focus-visible .plebc-wave-ambient-2 {
+  animation: plebc-wave-hover 1.25s ease-in-out infinite 0.16s;
+}
+
+.group:hover .plebc-wave-ambient-3,
+.group:focus-visible .plebc-wave-ambient-3 {
+  animation: plebc-wave-hover 1.25s ease-in-out infinite 0.32s;
+}
+
+/* Step 3: Vertical divider smooth upward reveal */
+.plebc-divider-reveal {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  transform: scaleY(0);
+  animation: plebc-divider-up 0.38s cubic-bezier(0.22, 1, 0.36, 1) 1.18s forwards;
+}
+
+/* Step 4: PlebC wordmark left-to-right reveal + subtle slide */
+.plebc-wordmark-wipe {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: plebc-wordmark-wipe 0.72s cubic-bezier(0.22, 1, 0.36, 1) 1.40s forwards;
+}
+
+.plebc-wordmark-slide {
+  opacity: 0;
+  will-change: opacity, transform;
+  animation: plebc-wordmark-slide 0.72s cubic-bezier(0.22, 1, 0.36, 1) 1.40s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .marquee-track-left,
+  .marquee-track-right,
+  .plebc-probe-draw,
+  .plebc-probe-dash,
+  .plebc-wave-enter-1,
+  .plebc-wave-enter-2,
+  .plebc-wave-enter-3,
+  .plebc-wave-ambient-1,
+  .plebc-wave-ambient-2,
+  .plebc-wave-ambient-3,
+  .plebc-divider-reveal,
+  .plebc-wordmark-wipe,
+  .plebc-wordmark-slide {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
