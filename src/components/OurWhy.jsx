@@ -16,9 +16,9 @@ export default function OurWhy() {
             </div>
           </div>
 
-          {/* Right Column: Text Content with Original Vertical Divider Line */}
-          <div className="lg:col-span-6 relative flex flex-col justify-center lg:pl-12 lg:border-l lg:border-gray-200">
-            <h2 className="type-section-label text-[#2a2a2a] mb-3">
+          {/* Right Column: Text Content */}
+          <div className="lg:col-span-6 relative flex flex-col justify-center lg:pl-12">
+            <h2 className="type-section-label text-[#6D28D9] mb-3">
               OUR WHY
             </h2>
 

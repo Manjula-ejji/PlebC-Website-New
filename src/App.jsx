@@ -4,6 +4,7 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 import ChatWidget from './components/ChatWidget';
 import Home from './pages/Home';
+import TorusSolutions from './pages/TorusSolutions';
 import Blog from './pages/Blog';
 import BlogPost from './pages/BlogPost';
 
@@ -14,6 +15,7 @@ export default function App() {
       <main className="flex-1 w-full">
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/torus-solutions" element={<TorusSolutions />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/post/:slug" element={<BlogPost />} />
           {/* Fallback to Home */}

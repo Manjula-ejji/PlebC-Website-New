@@ -11,7 +11,7 @@ export default function Footer() {
       style={{ backgroundColor: '#140A2E' }}
     >
       <div className="site-container flex flex-col md:flex-row items-center justify-between gap-4 md:gap-0">
-        {/* Left side: Scroll-to-top button | PlebC Logo | */}
+        {/* Left side: Scroll-to-top button | PlebC Logo */}
         <div className="flex items-center">
           <button
             type="button"
@@ -45,11 +45,6 @@ export default function Footer() {
             src="/assets/home/hero_graphic_cropped.png"
             alt="PlebC"
             className="h-[46px] sm:h-[52px] w-auto object-contain flex-shrink-0"
-          />
-
-          <span
-            className="hidden md:block h-9 w-px bg-white/55 md:ml-10 lg:ml-16 flex-shrink-0"
-            aria-hidden="true"
           />
         </div>
 

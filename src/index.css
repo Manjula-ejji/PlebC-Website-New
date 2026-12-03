@@ -400,7 +400,207 @@
   animation: plebc-wordmark-slide 0.72s cubic-bezier(0.22, 1, 0.36, 1) 1.40s forwards;
 }
 
+/* =========================================================
+   TORUS Market Opportunity 3D Card Illustration Animations
+   ========================================================= */
+
+@keyframes torus-illust-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes torus-illust-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4.5px);
+  }
+}
+
+@keyframes torus-us-wave-sweep {
+  0%,
+  100% {
+    opacity: 0.32;
+  }
+
+  45% {
+    opacity: 1;
+  }
+}
+
+@keyframes torus-heart-beat {
+  0%,
+  55%,
+  100% {
+    transform: scale(1);
+  }
+
+  14% {
+    transform: scale(1.13);
+  }
+
+  26% {
+    transform: scale(1.02);
+  }
+
+  38% {
+    transform: scale(1.09);
+  }
+}
+
+@keyframes torus-cross-pulse {
+  0%,
+  100% {
+    opacity: 0.78;
+    filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.45));
+  }
+
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 9px rgba(196, 181, 253, 0.95));
+  }
+}
+
+.torus-illust-stage {
+  opacity: 0;
+  transform: translateY(10px) scale(0.95);
+  will-change: opacity, transform;
+}
+
+.torus-cards-visible .torus-illust-stage {
+  animation: torus-illust-enter 0.62s cubic-bezier(0.22, 1, 0.36, 1) var(--illust-enter-delay, 0s) forwards;
+}
+
+.torus-illust-float {
+  will-change: transform;
+}
+
+.torus-cards-visible .torus-illust-float-1 {
+  animation: torus-illust-bob 4.6s ease-in-out 0.25s infinite;
+}
+
+.torus-cards-visible .torus-illust-float-2 {
+  animation: torus-illust-bob 5.3s ease-in-out 0.95s infinite;
+}
+
+.torus-cards-visible .torus-illust-float-3 {
+  animation: torus-illust-bob 6s ease-in-out 1.55s infinite;
+}
+
+.torus-cards-visible .torus-us-wave-1 {
+  animation: torus-us-wave-sweep 2.4s ease-in-out 0s infinite;
+}
+
+.torus-cards-visible .torus-us-wave-2 {
+  animation: torus-us-wave-sweep 2.4s ease-in-out 0.32s infinite;
+}
+
+.torus-cards-visible .torus-us-wave-3 {
+  animation: torus-us-wave-sweep 2.4s ease-in-out 0.64s infinite;
+}
+
+.torus-cards-visible .torus-heart-pulse {
+  animation: torus-heart-beat 2.6s ease-in-out 0.4s infinite;
+}
+
+.torus-cards-visible .torus-cross-glow {
+  animation: torus-cross-pulse 3.1s ease-in-out 0.6s infinite;
+}
+
+.torus-illust-hover-glow {
+  opacity: 0.65;
+}
+
+.group:hover .torus-illust-hover-glow {
+  opacity: 1;
+}
+
+/* TORUS Video Gallery Carousel & Modal Animations */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes torus-modal-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes torus-modal-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.torus-modal-backdrop {
+  animation: torus-modal-fade 0.22s ease-out forwards;
+}
+
+.torus-modal-panel {
+  animation: torus-modal-pop 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Interactive 3D Flip Cards */
+.torus-flip-scene {
+  perspective: 1400px;
+}
+
+.torus-flip-card {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.torus-flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.torus-flip-face {
+  grid-area: 1 / 1;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.torus-flip-face-front {
+  transform: rotateY(0deg);
+}
+
+.torus-flip-face-back {
+  transform: rotateY(180deg);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .torus-flip-card {
+    transition-duration: 0.01ms !important;
+  }
 
   .marquee-track-left,
   .marquee-track-right,
@@ -414,10 +614,18 @@
   .plebc-wave-ambient-3,
   .plebc-divider-reveal,
   .plebc-wordmark-wipe,
-  .plebc-wordmark-slide {
+  .plebc-wordmark-slide,
+  .torus-illust-stage,
+  .torus-illust-float,
+  .torus-us-wave,
+  .torus-heart-pulse,
+  .torus-cross-glow,
+  .torus-modal-backdrop,
+  .torus-modal-panel {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
+    filter: none !important;
     stroke-dashoffset: 0 !important;
   }
 }

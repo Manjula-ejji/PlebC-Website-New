@@ -6,6 +6,7 @@ export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
   const isHome = location.pathname === '/';
+  const isTorusSolutions = location.pathname === '/torus-solutions';
   const isBlog = location.pathname.startsWith('/blog') || location.pathname.startsWith('/post');
 
   const handleContactClick = (e) => {
@@ -189,12 +190,12 @@ export default function Header() {
         {/* Desktop Navigation matching Wix top-border tab style */}
         <nav
           aria-label="Site"
-          className="hidden md:flex items-start w-[520px] lg:w-[708px] mt-[15px] font-din text-[16px] font-normal leading-[1.4em]"
+          className="hidden md:flex items-start w-[520px] lg:w-[780px] mt-[15px] font-din text-[16px] font-normal leading-[1.4em]"
         >
           <div className="flex-1 px-[5px]">
             <Link
               to="/"
-              className={`block w-full text-center transition-colors duration-150 ${isHome
+              className={`block w-full text-center whitespace-nowrap transition-colors duration-150 ${isHome
                 ? 'border-t-[4px] border-black pt-[5px] pb-[8px] text-black'
                 : 'border-t border-black pt-[8px] pb-[8px] text-black hover:border-t-[4px] hover:pt-[5px] hover:text-[#54329E]'
                 }`}
@@ -205,8 +206,20 @@ export default function Header() {
 
           <div className="flex-1 px-[5px]">
             <Link
+              to="/torus-solutions"
+              className={`block w-full text-center whitespace-nowrap transition-colors duration-150 ${isTorusSolutions
+                ? 'border-t-[4px] border-black pt-[5px] pb-[8px] text-black'
+                : 'border-t border-black pt-[8px] pb-[8px] text-black hover:border-t-[4px] hover:pt-[5px] hover:text-[#54329E]'
+                }`}
+            >
+              TORUS Solutions
+            </Link>
+          </div>
+
+          <div className="flex-1 px-[5px]">
+            <Link
               to="/blog"
-              className={`block w-full text-center transition-colors duration-150 ${isBlog
+              className={`block w-full text-center whitespace-nowrap transition-colors duration-150 ${isBlog
                 ? 'border-t-[4px] border-black pt-[5px] pb-[8px] text-black'
                 : 'border-t border-black pt-[8px] pb-[8px] text-black hover:border-t-[4px] hover:pt-[5px] hover:text-[#54329E]'
                 }`}
@@ -220,7 +233,7 @@ export default function Header() {
               href="https://forms.gle/AAdVi5nn9mmSE2iz6"
               target="_blank"
               rel="noreferrer noopener"
-              className="block w-full text-center border-t border-black pt-[8px] pb-[8px] text-black hover:border-t-[4px] hover:pt-[5px] hover:text-[#54329E] transition-colors duration-150"
+              className="block w-full text-center whitespace-nowrap border-t border-black pt-[8px] pb-[8px] text-black hover:border-t-[4px] hover:pt-[5px] hover:text-[#54329E] transition-colors duration-150"
             >
               Careers
             </a>
@@ -230,7 +243,7 @@ export default function Header() {
             <a
               href="/#contactus"
               onClick={handleContactClick}
-              className="block w-full text-center border-t border-black pt-[8px] pb-[8px] text-black hover:border-t-[4px] hover:pt-[5px] hover:text-[#54329E] transition-colors duration-150"
+              className="block w-full text-center whitespace-nowrap border-t border-black pt-[8px] pb-[8px] text-black hover:border-t-[4px] hover:pt-[5px] hover:text-[#54329E] transition-colors duration-150"
             >
               Contact Us
             </a>
@@ -256,6 +269,13 @@ export default function Header() {
             className={`block py-2 ${isHome ? 'text-black font-semibold' : 'text-[#2a2a2a]'}`}
           >
             Home
+          </Link>
+          <Link
+            to="/torus-solutions"
+            onClick={() => setMobileMenuOpen(false)}
+            className={`block py-2 ${isTorusSolutions ? 'text-black font-semibold' : 'text-[#2a2a2a]'}`}
+          >
+            TORUS Solutions
           </Link>
           <Link
             to="/blog"
