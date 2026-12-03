@@ -18,7 +18,7 @@ export default function Footer() {
             onClick={handleScrollToTop}
             aria-label="Back to top"
             title="Back to top"
-            className="w-10 h-10 rounded-full border border-white/80 bg-[#140A2E] text-white flex items-center justify-center cursor-pointer hover:bg-white/10 hover:border-white transition-colors duration-200 flex-shrink-0"
+            className="group w-10 h-10 rounded-full border border-white/80 bg-[#140A2E] text-white flex items-center justify-center cursor-pointer overflow-hidden hover:bg-white/10 hover:border-white transition-colors duration-200 flex-shrink-0"
           >
             <svg
               className="w-6 h-6"
@@ -30,9 +30,11 @@ export default function Footer() {
               strokeLinejoin="round"
               aria-hidden="true"
             >
-              <path d="M7.5 10L12 5.8l4.5 4.2" />
-              <path d="M7.5 13.8L12 9.6l4.5 4.2" />
-              <path d="M7.5 17.6L12 13.4l4.5 4.2" />
+              <g className="scroll-top-arrows">
+                <path d="M7.5 10L12 5.8l4.5 4.2" />
+                <path d="M7.5 13.8L12 9.6l4.5 4.2" />
+                <path d="M7.5 17.6L12 13.4l4.5 4.2" />
+              </g>
             </svg>
           </button>
 

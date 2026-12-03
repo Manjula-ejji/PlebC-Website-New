@@ -597,6 +597,56 @@
   transform: rotateY(180deg);
 }
 
+/* Footer Scroll-to-Top inner upward chevron animation */
+@keyframes scroll-top-glide {
+  0% {
+    opacity: 0.18;
+    transform: translateY(3.5px);
+  }
+  22% {
+    opacity: 1;
+    transform: translateY(1px);
+  }
+  74% {
+    opacity: 1;
+    transform: translateY(-2.8px);
+  }
+  100% {
+    opacity: 0.15;
+    transform: translateY(-4.2px);
+  }
+}
+
+@keyframes scroll-top-glide-hover {
+  0% {
+    opacity: 0.22;
+    transform: translateY(4px);
+  }
+  22% {
+    opacity: 1;
+    transform: translateY(1px);
+  }
+  74% {
+    opacity: 1;
+    transform: translateY(-3.4px);
+  }
+  100% {
+    opacity: 0.18;
+    transform: translateY(-5px);
+  }
+}
+
+.scroll-top-arrows {
+  will-change: opacity, transform;
+  animation: scroll-top-glide 1.9s ease-in-out infinite;
+}
+
+.group:hover .scroll-top-arrows,
+.group:focus-visible .scroll-top-arrows {
+  animation: scroll-top-glide-hover 1.15s ease-in-out infinite;
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.45));
+}
+
 @media (prefers-reduced-motion: reduce) {
   .torus-flip-card {
     transition-duration: 0.01ms !important;
@@ -621,7 +671,8 @@
   .torus-heart-pulse,
   .torus-cross-glow,
   .torus-modal-backdrop,
-  .torus-modal-panel {
+  .torus-modal-panel,
+  .scroll-top-arrows {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
